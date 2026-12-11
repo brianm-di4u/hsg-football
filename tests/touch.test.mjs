@@ -12,6 +12,24 @@ async function smallTargets(t) {
 
 export const tests = [
   {
+    name: 'rail-01 keep a playable field beside the phone playbook',
+    viewports: ['mobile'],
+    async run(t) {
+      await quickGame(t, { seed: 302 });
+      for (const [width, height] of [[587, 275], [720, 360], [783, 304]]) {
+        await t.page.setViewportSize({ width, height });
+        await t.waitForStable();
+        const fits = await t.page.evaluate(() => {
+          const field = document.querySelector('#field').getBoundingClientRect();
+          const panel = document.querySelector('#panel').getBoundingClientRect();
+          return field.height >= innerHeight * .65 && field.right <= panel.left + 1 &&
+            panel.width >= 200 && panel.right <= innerWidth + 1 && panel.bottom <= innerHeight + 1;
+        });
+        t.expect(fits, width + 'px: playbook is beside the field');
+      }
+    },
+  },
+  {
     name: 'drag on the field steers the runner',
     viewports: ['mobile'],
     async run(t) {

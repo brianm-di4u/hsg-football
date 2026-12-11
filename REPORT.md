@@ -203,3 +203,7 @@ the old and new paintings in `reference/backgrounds/`) and were packed with the 
 these paintings in VISUAL-REPORT.md refer to the previous art.
 
 `npm test`: 93/93 passed.
+
+## Mobile landscape player, 2026-12-11
+
+Short landscape players below the previous 761 px breakpoint keep the field and a scrollable playbook side by side. The touch tests check field height and playbook bounds as the frame changes size.
