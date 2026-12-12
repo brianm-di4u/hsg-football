@@ -61,6 +61,9 @@ export const tests = [
       const s = await waitFor(t, (x) => x.gfx.replay && x.gfx.lods && x.gfx.lods[0] > 0, 4000, 'LOD0 in the replay');
       t.expect(s.gfx.lods[0] > 0 && s.gfx.lods[0] < 22, `replay mixes levels by distance (${s.gfx.lods})`);
       t.expect(s.gfx.tris <= 1600000, `replay triangles in budget (${s.gfx.tris})`);
+      // Capture can take over 30 s on software WebGL in CI. This test owns its
+      // page. Only extend the timeout after the replay and budget assertions.
+      if (process.env.CI) t.page.setDefaultTimeout(90_000);
       await t.shot('71-replay-lod0', { wait: false });
       await t.page.keyboard.press('Space');
     },
